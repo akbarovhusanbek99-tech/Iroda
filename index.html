@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iroda trenajyori</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sport zali murabbiyi — qisqa, rag'batlantiruvchi, ilmiy aniq
+   IDEA: iroda "mashq zali" — har bir o'yin bitta trenajyor
+   PICTURE: o'yinlarning o'zi; boshida qiyalik bo'ylab ko'tariluvchi pog'onalar
+   COLOUR and TYPE: chuqur ko'k maydon, oq, apelsin urg'u; Unbounded + Inter
+   LAYOUT: yorliqlar qatori, har bir yorliqda bitta trenajyor, telefonga moslashgan */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1626);--ink:light-dark(#10223a,#e9eef6);--deep:#12355b;--soft:light-dark(#eef3f9,#13233a);--line:light-dark(#d5dfeb,#26405f);--acc:#ff7a3d;--ok:#1f8a5b;--bad:#c4372f;--mute:light-dark(#53647a,#9fb0c6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+button,input,textarea,select{font:inherit;font-size:16px}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:2px solid var(--deep);background:var(--deep);color:#fff;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,.opt:focus-visible,.tab:focus-visible,.card:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--deep);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(28px,4.4vw,48px)}.hero p{max-width:60ch;color:#d8e4f3;margin:0 0 8px}
+.hero svg{width:100%;height:auto;max-height:230px}
+@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:150px}}
+</style>
+<header class="band hero"><div class="wrap">
+ <div>
+  <p class="note" style="color:#ffb48f;font-weight:700;font-size:14px;margin-bottom:10px">Andijon davlat universiteti (ADU) · Psixologiya</p>
+  <h1>Iroda trenajyori</h1>
+  <p>11-seminar «Irodani shakllantirish shart-sharoitlari» amaliy qismi uchun masofaviy talabalarga mo‘ljallangan 5 ta interaktiv mashq. Barchasini bajaring va oxirida natijangizni o‘qituvchiga yuboring.</p>
+  <p style="color:#fff;font-weight:600;margin-top:12px">Muallif: kurs magistranti Akbarov Husanbek</p>
+ </div>
+ <svg viewBox="0 0 320 200" role="img" aria-label="Maqsad bayrog‘i tomon ko‘tariluvchi pog‘onalar">
+  <defs><linearGradient id="st" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2f6aa6"/><stop offset="1" stop-color="#1b4a7a"/></linearGradient></defs>
+  <g id="steps"></g>
+  <line x1="268" y1="28" x2="268" y2="70" stroke="#fff" stroke-width="3"/>
+  <path d="M268 28 L300 38 L268 48Z" fill="#ff7a3d"/>
+  <g font-family="Inter" font-size="11" fill="#d8e4f3">
+   <text x="14" y="190">diagnostika</text><text x="120" y="130">reja</text><text x="200" y="98">nazorat</text>
+  </g>
+ </svg>
+</div></header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+.tab{flex:none;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-weight:600}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#1a0d05}
+.pane{display:none}.pane.on{display:block}
+.pane h2{font-size:clamp(22px,3vw,32px)}.lead{max-width:70ch;color:var(--mute);margin:0 0 20px}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,28px)}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:8px 0;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.fb{margin-top:12px;padding:12px 14px;border-left:4px solid var(--acc);background:var(--bg);border-radius:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.meter{height:10px;background:var(--line);border-radius:6px;overflow:hidden}.meter>i{display:block;height:100%;background:var(--acc)}
+</style>
+<nav class="tabs" aria-label="Mashqlar"><div class="wrap" role="tablist" id="tabs"></div></nav>
+
+<main class="band"><div class="wrap">
+<style>.reg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:12px;align-items:end;margin-bottom:28px;border-left:5px solid var(--acc)}
+.reg label{margin:0 0 4px;font-weight:600;display:block}.reg input{width:100%;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+@media(max-width:700px){.reg{grid-template-columns:minmax(0,1fr)}}</style>
+<div class="box reg">
+ <div><label for="sName">Familiya, ism, sharif</label><input id="sName" type="text" autocomplete="name" placeholder="Masalan: Karimova Dilnoza"></div>
+ <div><label for="sGroup">Guruh / yo‘nalish</label><input id="sGroup" type="text" placeholder="Masalan: Psixologiya, 1-kurs, sirtqi"></div>
+ <p class="note" id="regNote" style="margin:0">Avval ismingizni yozing — natija shu nom bilan yuboriladi.</p>
+</div>
+
+<section class="pane" id="viktorina">
+ <h2>1. Tushunchalar viktorinasi</h2>
+ <p class="lead">Asosiy ilmiy tushunchalarni mustahkamlash: iroda, irodaviy harakat bosqichlari, psixik regulyatsiya, motivatsiya. 9 savol, har javobdan keyin izoh.</p>
+ <div class="box" id="quiz"></div>
+</section>
+
+<section class="pane" id="omillar">
+ <h2>2. Omillarni saralash</h2>
+ <p class="lead">Irodaning shakllanishiga ta’sir etuvchi har bir holatni tegishli guruhga joylang. Avval kartani, so‘ng guruhni bosing.</p>
+ <style>
+ .cards{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+ .card{min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+ .card.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+ .bins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+ @media(max-width:800px){.bins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(max-width:460px){.bins{grid-template-columns:minmax(0,1fr)}}
+ .bin{min-height:120px;border:2px dashed var(--line);border-radius:12px;padding:10px;background:var(--bg);cursor:pointer}
+ .bin h3{font-size:14px;font-family:Inter;font-weight:700;margin:0 0 6px}
+ .bin span{display:block;font-size:14px;padding:6px 8px;margin:4px 0;border-radius:8px;background:var(--soft)}
+ .bin span.ok{background:color-mix(in srgb,var(--ok) 20%,var(--bg))}.bin span.no{background:color-mix(in srgb,var(--bad) 18%,var(--bg))}
+ </style>
+ <div class="box"><div class="cards" id="pool"></div><div class="bins" id="bins"></div>
+ <div class="row"><button class="btn" id="sortCheck">Tekshirish</button><button class="btn ghost" id="sortReset">Qaytadan</button><span id="sortRes" aria-live="polite"></span></div></div>
+</section>
+
+<section class="pane" id="stroop">
+ <h2>3. «O‘zini tuta bilish» treningi</h2>
+ <p class="lead">Stroop mashqi: so‘zning ma’nosiga emas, uning <b>rangiga</b> javob bering. Avtomatik reaksiyani to‘xtatib, ongli tanlov qilish — o‘zini boshqarishning (ixtiyoriy regulyatsiya) kichik modeli. 20 urinish.</p>
+ <style>
+ .stage{display:grid;place-items:center;min-height:170px;background:var(--bg);border-radius:12px;border:1px solid var(--line);margin-bottom:14px}
+ #word{font:800 clamp(36px,8vw,64px)/1 Unbounded,sans-serif}
+ .colors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ @media(max-width:420px){.colors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ .colors .btn{border:0}
+ </style>
+ <div class="box">
+  <div class="stage"><div id="word" aria-live="polite">Boshlash uchun tugmani bosing</div></div>
+  <div class="colors" id="colors"></div>
+  <div class="row"><button class="btn" id="stStart">Boshlash</button><span id="stInfo" aria-live="polite"></span></div>
+ </div>
+</section>
+
+<section class="pane" id="keys">
+ <h2>4. Keys: «Kechiktirish tuzog‘i»</h2>
+ <p class="lead">Masofaviy talaba Dilnoza mustaqil ta’lim topshirig‘ini doim kechiktiradi. Har bosqichda unga eng to‘g‘ri strategiyani tanlang: maqsad qo‘yish, rejalashtirish, o‘zini nazorat va qo‘llab-quvvatlash.</p>
+ <div class="box" id="case"></div>
+</section>
+
+<section class="pane" id="dastur">
+ <h2>5. Irodaviy rivojlanish dasturi</h2>
+ <p class="lead">Asosiy amaliy topshiriq: shartli talaba (yoki o‘zingiz) uchun dastur tuzing — diagnostik tahlil, maqsad, reja, bajarish nazorati va refleksiya. Oxirida tayyor matnni nusxalab o‘qituvchiga yuboring.</p>
+ <style>
+ .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+ @media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+ label{display:block;font-weight:600;margin:12px 0 4px}
+ input[type=text],textarea{width:100%;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+ textarea{min-height:80px;resize:vertical}
+ .scale{display:flex;gap:6px;flex-wrap:wrap}.scale button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:700}
+ .scale button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+ .prof div{display:grid;grid-template-columns:9em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+ .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+ .days label{margin:0;text-align:center;font-size:13px;font-weight:600;padding:8px 0;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}
+ .days input{display:block;margin:4px auto 0;width:20px;height:20px}
+ h3.st{font-size:17px;margin-top:22px;color:var(--acc)}
+ #out{white-space:pre-wrap;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;max-height:340px;overflow:auto}
+ </style>
+ <div class="box">
+  <h3 class="st">1-qadam · Diagnostik tahlil</h3>
+  <p class="note">Har bir sifatni 1 (juda past) dan 5 (juda yuqori) gacha baholang. Bu o‘z-o‘zini baholash, klinik tashxis emas.</p>
+  <div class="grid2"><div id="diag"></div><div class="prof" id="prof"></div></div>
+  <h3 class="st">2-qadam · Maqsad (SMART)</h3>
+  <div class="grid2">
+   <div><label for="g1">Aniq maqsad</label><input type="text" id="g1" placeholder="Masalan: har kuni 40 daqiqa mustaqil ta’limga ajratish"></div>
+   <div><label for="g2">Muddat va o‘lchov mezoni</label><input type="text" id="g2" placeholder="Masalan: 4 hafta, haftada kamida 5 kun"></div>
+  </div>
+  <h3 class="st">3-qadam · Reja va «Agar–unda» qoidalari</h3>
+  <div class="grid2">
+   <div><label for="p1">Kichik qadamlar (har birini yangi qatorga)</label><textarea id="p1" placeholder="1. Har kuni 19:00 da ish stoliga o‘tirish&#10;2. Vazifani 25 daqiqalik qismlarga bo‘lish"></textarea></div>
+   <div><label for="p2">Agar … bo‘lsa, men … qilaman</label><textarea id="p2" placeholder="Agar telefon bildirishnomasi kelsa, telefonni boshqa xonaga qo‘yaman"></textarea></div>
+  </div>
+  <h3 class="st">4-qadam · Bajarish nazorati (1 hafta)</h3>
+  <div class="days" id="days"></div>
+  <h3 class="st">5-qadam · Refleksiya</h3>
+  <div class="grid2">
+   <div><label for="r1">Nima yaxshi chiqdi va nima uchun?</label><textarea id="r1"></textarea></div>
+   <div><label for="r2">Nima xalaqit berdi, keyingi haftada nimani o‘zgartirasiz?</label><textarea id="r2"></textarea></div>
+  </div>
+  <div class="row"><button class="btn" id="build">Dasturni yig‘ish</button><button class="btn ghost" id="copy">Nusxalash</button><span id="copyMsg" aria-live="polite" class="note"></span></div>
+  <label for="out">Tayyor dastur</label><div id="out" tabindex="0">Maydonlarni to‘ldirib, «Dasturni yig‘ish»ni bosing.</div>
+ </div>
+</section>
+
+<section class="pane" id="yuborish">
+ <h2>Natijani yuborish</h2>
+ <p class="lead">Mashqlarni tugatgach, natijangizni bu yerdan Akbarov Husanbekka Telegram orqali shaxsiy xabar sifatida yuboring. Natijalarni boshqa talabalar ko‘rmaydi.</p>
+ <style>
+ .sum{width:100%;border-collapse:collapse;background:var(--bg);margin-bottom:14px}.sum td{padding:10px;border-bottom:1px solid var(--line)}.sum td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+ a.btn{display:inline-flex;align-items:center;text-decoration:none}
+ .tg{background:#229ed9;border-color:#229ed9}
+ </style>
+ <div class="box">
+  <table class="sum"><tbody id="sum"></tbody></table>
+  <div class="row">
+   <a class="btn tg" id="tgLink" href="https://t.me/share/url" target="_blank" rel="noopener">Telegram orqali yuborish</a>
+   <button class="btn ghost" id="copyAll">Hisobotni nusxalash</button>
+   <span class="note" id="sendMsg" aria-live="polite"></span>
+  </div>
+  <p class="note">Telegram ochiladi → kontaktlardan <b>Akbarov Husanbek</b>ni tanlang → «Yuborish». Telegram ochilmasa, «Hisobotni nusxalash»ni bosib, matnni o‘qituvchiga istalgan messenjerda yuboring.</p>
+  <label for="rep">Hisobot matni</label><div id="rep" tabindex="0" style="white-space:pre-wrap;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;max-height:300px;overflow:auto"></div>
+ </div>
+</section>
+
+<section class="pane" id="oqituvchi">
+ <h2>O‘qituvchi uchun: masofaviy seminar ssenariysi</h2>
+ <p class="lead">Zoom, Google Meet yoki Telegram video-chat orqali 80 daqiqalik amaliy mashg‘ulot. Talabalarga shu sahifa havolasini yuboring.</p>
+ <style>
+ .plan{width:100%;border-collapse:collapse;background:var(--bg)}.plan th,.plan td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+ .plan td:first-child{white-space:nowrap;font-weight:700}
+ </style>
+ <table class="plan stack">
+  <thead><tr><th>Vaqt</th><th>Faoliyat</th><th>Format</th><th>Natija</th></tr></thead>
+  <tbody>
+   <tr><td>0–10 daq</td><td>Kirish: «Oxirgi marta o‘zingizni nimani qilishga majburlagansiz?» — chatga bir jumla</td><td>Umumiy chat</td><td>Mavzuga shaxsiy kirish</td></tr>
+   <tr><td>10–22 daq</td><td>1-mashq: viktorina, so‘ng eng ko‘p xato qilingan savolni muhokama (muhokama savollari 1–2)</td><td>Yakka + umumiy</td><td>Ballar chatga</td></tr>
+   <tr><td>22–32 daq</td><td>2-mashq: omillarni saralash, so‘ng «Oila va ta’lim muhiti qanday ta’sir ko‘rsatadi?» (3-savol)</td><td>Yakka</td><td>Ekran rasmi</td></tr>
+   <tr><td>32–40 daq</td><td>3-mashq: Stroop. Savol: «Xato qilganda ichingizda nima bo‘ldi?» — psixik regulyatsiya haqida suhbat</td><td>Yakka + suhbat</td><td>Aniqlik va vaqt</td></tr>
+   <tr><td>40–55 daq</td><td>4-mashq: keys. 3–4 kishilik guruh xonalarida (breakout rooms) birga tanlov qilish, so‘ng har guruh bitta strategiyani asoslaydi</td><td>Kichik guruh</td><td>Guruh bali</td></tr>
+   <tr><td>55–75 daq</td><td>5-mashq: irodaviy rivojlanish dasturi (4–5-savollar: o‘z-o‘zini tarbiyalash, maqsad va reja)</td><td>Yakka</td><td>Matn o‘qituvchiga</td></tr>
+   <tr><td>75–80 daq</td><td>Yakun: mustaqil ta’lim — 1 hafta davomida dasturni bajarish va refleksiyani to‘ldirish, tavsiyalar yozish</td><td>Umumiy</td><td>Uyga vazifa</td></tr>
+  </tbody>
+ </table>
+ <h3 style="font-size:18px;margin-top:24px">Baholash mezoni (10 ball)</h3>
+ <table class="plan stack">
+  <thead><tr><th>Mezon</th><th>Ball</th></tr></thead>
+  <tbody>
+   <tr><td>Viktorina va saralashda faol ishtirok</td><td>2</td></tr>
+   <tr><td>Keysda strategiyani ilmiy asoslash</td><td>2</td></tr>
+   <tr><td>Dasturda diagnostika va maqsadning mosligi (SMART)</td><td>3</td></tr>
+   <tr><td>Reja, «agar–unda» qoidalari va nazorat aniqligi</td><td>2</td></tr>
+   <tr><td>Refleksiya chuqurligi</td><td>1</td></tr>
+  </tbody>
+ </table>
+</section>
+
+</div></main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('iroda_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('iroda_'+k,JSON.stringify(v))}catch(e){}}};
+
+// hero steps
+$('#steps').innerHTML=[0,1,2,3,4].map(i=>{const x=10+i*52,y=160-i*28,h=200-y;return `<rect x="${x}" y="${y}" width="52" height="${h}" fill="url(#st)"/><rect x="${x}" y="${y}" width="52" height="4" fill="#8fc1f0"/>`}).join('');
+
+// tabs
+const tabs=[['viktorina','1. Viktorina'],['omillar','2. Omillar'],['stroop','3. Stroop'],['keys','4. Keys'],['dastur','5. Dastur'],['yuborish','Natijani yuborish'],['oqituvchi','O‘qituvchi uchun']];
+let owner=false;
+function drawTabs(){$('#tabs').innerHTML=tabs.filter(t=>owner||t[0]!=='oqituvchi').map(([id,t])=>`<button class="tab" role="tab" data-id="${id}">${t}</button>`).join('')}
+drawTabs();
+function show(id){if(!tabs.some(t=>t[0]===id)||(id==='oqituvchi'&&!owner))id='viktorina';if(id==='yuborish')setTimeout(report);document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===id));document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===id))}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){history.replaceState(null,'','#'+b.dataset.id);show(b.dataset.id)}});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+(async()=>{try{const c=window.claude&&await window.claude.use('user');owner=!!(c&&await c.isOwner());if(owner){drawTabs();show(location.hash.slice(1))}}catch(e){}})();
+
+// results
+const R=store.get('res',{});
+function rec(k,v){R[k]=v;store.set('res',R)}
+['sName','sGroup'].forEach(id=>{const el=$('#'+id);el.value=store.get(id,'');el.addEventListener('input',()=>store.set(id,el.value))});
+
+// 1 quiz
+const Q=[
+['Psixologiyada iroda deganda nima tushuniladi?',['Tug‘ma temperament xususiyati','Insonning to‘siqlarni yengib, o‘z faoliyati va xulqini ongli boshqarishi','Faqat jismoniy chidamlilik','Har qanday istakni darhol bajarish'],1,'Iroda — ongli maqsad sari to‘siqlarni yengish orqali xulq va faoliyatni boshqarish qobiliyati.'],
+['Irodaviy harakatda «motivlar kurashi» qaysi bosqichga to‘g‘ri keladi?',['Ijrodan keyin','Qaror qabul qilishdan oldin','Natijani baholashda','Bu bosqich mavjud emas'],1,'Klassik sxema: maqsad va motivni anglash → motivlar kurashi → qaror qabul qilish → ijro.'],
+['Quyidagilardan qaysi biri irodaviy sifat emas?',['Qat’iyatlilik','Mustaqillik','Temperament tipi','O‘zini tuta bilish'],2,'Temperament tug‘ma dinamik xususiyat; irodaviy sifatlar esa tarbiya va faoliyatda shakllanadi.'],
+['L.S. Vygotskiy irodaning rivojlanishini nima bilan bog‘lagan?',['Faqat irsiyat bilan','Nutq va belgilar yordamida o‘z xulqini boshqarishni o‘zlashtirish bilan','Jismoniy o‘sish bilan','Tasodifiy omillar bilan'],1,'Vygotskiy uchun iroda — yuqori psixik funksiya: bola avval kattalar nutqi, so‘ng o‘z ichki nutqi orqali xulqini boshqaradi.'],
+['W. Mischelning «marshmallow» tajribasi nimani o‘rgangan?',['Xotira hajmini','Mukofotni kechiktira olish (o‘zini tuta bilish)ni','Intellekt darajasini','Ijodkorlikni'],1,'Bolalar katta mukofot uchun kichigidan voz kecha oladimi — o‘z-o‘zini nazorat va kutish strategiyalari o‘rganilgan.'],
+['«Agar telefon jiringlasa, uni boshqa xonaga qo‘yaman» — bu qanday usul?',['Bajarish niyati (implementation intention, P. Gollwitzer)','Proyeksiya','Ratsionalizatsiya','Sublimatsiya'],0,'«Agar–unda» rejasi vaziyatni harakat bilan oldindan bog‘laydi va maqsadga erishish ehtimolini oshiradi.'],
+['Ichki nazorat lokusi (J. Rotter) yuqori bo‘lgan shaxs muvaffaqiyatsizlikni nimaga bog‘laydi?',['Taqdirga','Boshqalarga','O‘z harakati va qaroriga','Omadga'],2,'Ichki lokus — natijani o‘z harakati bilan bog‘lash; bu irodaviy harakatga tayyorlikni oshiradi.'],
+['O‘z-o‘zini tarbiyalashga ongli ehtiyoj qaysi davrda faol shakllanadi?',['Go‘daklikda','Ilk bolalikda','O‘smirlik va ilk o‘spirinlikda','Faqat keksalikda'],2,'O‘smirlikda o‘z-o‘zini anglash o‘sadi, ideal «men» paydo bo‘ladi va o‘zini tarbiyalashga intilish kuchayadi.'],
+['Irodaning patologik darajada pasayishi qanday ataladi?',['Abuliya','Apatiya','Afaziya','Amneziya'],0,'Abuliya — qaror qabul qilish va harakatni boshlashga undovning keskin susayishi.']];
+let qi=0,qs=0;
+function quiz(){const b=$('#quiz');if(qi>=Q.length){rec('quiz',qs+' / '+Q.length);b.innerHTML=`<h3 style="font-size:22px">Natija: ${qs} / ${Q.length}</h3><p>${qs>=7?'A’lo! Tushunchalar mustahkam.':qs>=5?'Yaxshi. Xato qilingan mavzularni seminar muhokamasida qayta ko‘ring.':'Asosiy tushunchalarni yana bir bor o‘qib chiqing.'}</p><p class="note">Natijani chatga yozing: «Viktorina — ${qs}/${Q.length}»</p><div class="row"><button class="btn" id="qAgain">Qaytadan</button></div>`;$('#qAgain').onclick=()=>{qi=0;qs=0;quiz()};return}
+const [t,o]=Q[qi];b.innerHTML=`<div class="meter" aria-hidden="true"><i style="width:${qi/Q.length*100}%"></i></div><p class="note">${qi+1}-savol / ${Q.length} · ball: ${qs}</p><h3 style="font-size:19px">${t}</h3>${o.map((x,i)=>`<button class="opt" data-i="${i}">${x}</button>`).join('')}<div id="qfb"></div>`}
+$('#quiz').addEventListener('click',e=>{const o=e.target.closest('.opt');if(o&&!o.disabled){const r=Q[qi][2],i=+o.dataset.i;document.querySelectorAll('#quiz .opt').forEach((x,j)=>{x.disabled=true;if(j===r)x.classList.add('right');else if(j===i)x.classList.add('wrong')});if(i===r)qs++;$('#qfb').innerHTML=`<div class="fb"><b>${i===r?'To‘g‘ri.':'Noto‘g‘ri.'}</b> ${Q[qi][3]}</div><div class="row"><button class="btn" id="qNext">Keyingisi</button></div>`;$('#qNext').focus()}
+if(e.target.id==='qNext'){qi++;quiz()}});
+quiz();
+
+// 2 sorting
+const BINS=['Oila','Ta’lim muhiti','Faoliyat','O‘z-o‘zini tarbiya'];
+const CARDS=[['Ota-onaning izchil va tushunarli talablari',0],['Uydagi kundalik tartib',0],['Kattalarning shaxsiy namunasi',0],['O‘qituvchining aniq baholash mezonlari',1],['Guruh loyihasidagi shaxsiy mas’uliyat',1],['Kurator yoki mentor qo‘llab-quvvatlashi',1],['Muntazam sport mashg‘ulotlari',2],['Murakkab vazifani oxiriga yetkazish',2],['Mehnat topshiriqlarini bajarish',2],['Kundalik yuritish',3],['O‘ziga va’da berib, uni bajarish',3],['Kun yakunida o‘z xatti-harakatini tahlil qilish',3]];
+let placed={},sel=null;
+const shuffled=CARDS.map((c,i)=>i).sort(()=>Math.random()-.5);
+function drawSort(){$('#pool').innerHTML=shuffled.filter(i=>!(i in placed)).map(i=>`<button class="card${sel===i?' sel':''}" data-c="${i}">${CARDS[i][0]}</button>`).join('')||'<span class="note">Barcha kartalar joylandi — «Tekshirish»ni bosing.</span>';
+$('#bins').innerHTML=BINS.map((n,b)=>`<div class="bin" role="button" tabindex="0" data-b="${b}"><h3>${n}</h3>${Object.keys(placed).filter(i=>placed[i]===b).map(i=>`<span data-c="${i}">${CARDS[i][0]}</span>`).join('')}</div>`).join('')}
+function drop(b){if(sel!==null){placed[sel]=b;sel=null;$('#sortRes').textContent='';drawSort()}}
+$('#pool').addEventListener('click',e=>{const c=e.target.closest('.card');if(c){sel=+c.dataset.c;drawSort()}});
+$('#bins').addEventListener('click',e=>{const s=e.target.closest('span[data-c]');if(s&&sel===null){delete placed[s.dataset.c];drawSort();return}const b=e.target.closest('.bin');if(b)drop(+b.dataset.b)});
+$('#bins').addEventListener('keydown',e=>{const b=e.target.closest('.bin');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();drop(+b.dataset.b)}});
+$('#sortCheck').onclick=()=>{let ok=0;document.querySelectorAll('#bins span[data-c]').forEach(s=>{const i=+s.dataset.c,g=placed[i]===CARDS[i][1];s.className=g?'ok':'no';if(g)ok++});rec('sort',ok+' / '+CARDS.length);$('#sortRes').textContent=`To‘g‘ri: ${ok} / ${CARDS.length}${Object.keys(placed).length<CARDS.length?' (hammasi joylanmagan)':''}`};
+$('#sortReset').onclick=()=>{placed={};sel=null;$('#sortRes').textContent='';drawSort()};
+drawSort();
+
+// 3 stroop
+const COL=[['QIZIL','#d1342b'],['KO‘K','#1f5fbf'],['YASHIL','#1f8a3b'],['SARIQ','#d9a400']];
+$('#colors').innerHTML=COL.map((c,i)=>`<button class="btn" data-k="${i}" style="background:${c[1]};color:#fff">${c[0].charAt(0)+c[0].slice(1).toLowerCase()}</button>`).join('');
+let sn=0,sc=0,ink=0,t0=0,times=[],run=false;
+function next(){if(sn>=20){run=false;const avg=Math.round(times.reduce((a,b)=>a+b,0)/times.length);$('#word').textContent=`${sc}/20 · ${avg} ms`;$('#word').style.color='';$('#stInfo').textContent=`Aniqlik ${Math.round(sc/20*100)}%, o‘rtacha reaksiya ${avg} ms. Yana urinib, natijani yaxshilang.`;rec('stroop',`${sc}/20, o‘rtacha ${avg} ms`);$('#stStart').textContent='Qayta boshlash';return}
+const w=Math.floor(Math.random()*4);do{ink=Math.floor(Math.random()*4)}while(ink===w&&Math.random()<.8);
+$('#word').textContent=COL[w][0];$('#word').style.color=COL[ink][1];$('#stInfo').textContent=`${sn+1} / 20 · to‘g‘ri: ${sc}`;t0=performance.now()}
+$('#stStart').onclick=()=>{sn=0;sc=0;times=[];run=true;next()};
+$('#colors').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||!run)return;times.push(performance.now()-t0);if(+b.dataset.k===ink)sc++;sn++;next()});
+
+// 4 case
+const CASE=[
+['Dilnoza 5 kundan keyin referat topshirishi kerak. Kecha boshlamoqchi edi, lekin telefonga «bir daqiqaga» kirib, 2 soat o‘tib ketdi. Birinchi qadam qanday bo‘lsin?',[['«Ertaga kayfiyat bo‘lganda boshlayman»',0,'Kayfiyatni kutish — kechiktirishning klassik oqlanishi. Iroda harakat boshlangandan keyin kuchayadi, undan oldin emas.'],['Vazifani 25 daqiqalik 6 ta kichik qismga bo‘lish va bugun birinchisini bajarish',2,'Katta vazifani kichik qadamlarga bo‘lish boshlash to‘sig‘ini pasaytiradi va tezkor muvaffaqiyat beradi.'],['Oxirgi kechada hammasini bir o‘tirishda yozish',0,'Bu stress va sifatsiz natijaga olib keladi, iroda esa mashq qilinmaydi.']]],
+['Endi maqsadni qanday ifodalash kerak?',[['«Yaxshi referat yozaman»',0,'Juda umumiy: nimani, qachongacha va qanday o‘lchash noma’lum.'],['«Payshanba 20:00 gacha kirish va 1-bobni (3 sahifa) yozaman»',2,'SMART maqsad: aniq, o‘lchanadigan, real va muddatli — nazorat qilish oson.'],['«Guruhdagi eng zo‘r ishni yozaman»',1,'Motivatsiya yaxshi, lekin taqqoslash maqsadi tashqi va o‘lchab bo‘lmaydi.']]],
+['Ish paytida telefonga bildirishnomalar kelaveradi. Qanday yo‘l tutish kerak?',[['«Faqat bir daqiqa qarab qo‘yaman»',0,'Bu aynan kechagi tuzoq. Diqqatni qayta tiklash vaqt va kuch talab qiladi.'],['Oldindan qoida: «Agar ishga o‘tirsam, telefonni boshqa xonaga qo‘yaman»',2,'«Agar–unda» rejasi (Gollwitzer) qarorni oldindan qabul qiladi — har safar o‘zini majburlash shart emas.'],['Telefon yonida turaveradi, lekin o‘zimni majburlab chidayman',1,'Mumkin, lekin vasvasani muhitdan olib tashlash irodaga tayanishdan samaraliroq.']]],
+['Ikkinchi kuni reja bajarilmadi. Dilnoza o‘ziga nima deydi?',[['«Men umuman irodasiz odamman»',0,'Global salbiy xulosa motivatsiyani pasaytiradi va tashqi nazorat lokusini kuchaytiradi.'],['«Nima xalaqit berganini yozaman, rejani to‘g‘rilab, ertaga davom etaman»',2,'Refleksiya va rejani moslashtirish — irodaviy o‘z-o‘zini boshqarishning markaziy qismi.'],['«Endi baribir kech, tashlab qo‘yaman»',0,'«Hammasi yoki hech narsa» fikrlashi kechiktirishni mustahkamlaydi.']]],
+['Masofaviy o‘qishda Dilnoza yolg‘iz qolmasligi uchun nima qilish mumkin?',[['Guruhdosh bilan kuniga 10 daqiqalik video-uchrashuv: kim nima qildi',2,'Ijtimoiy majburiyat va o‘zaro hisobot — irodani qo‘llab-quvvatlovchi kuchli tashqi omil.'],['Hech kimga aytmay, yolg‘iz kurashish',0,'Masofaviy ta’limda izolyatsiya kechiktirish xavfini oshiradi.'],['Kuratordan faqat muddatni uzaytirishni so‘rash',1,'Ba’zida zarur, lekin xulqni o‘zgartirmasa muammo takrorlanadi.']]]];
+let ci=0,cs=0;
+function kase(){const b=$('#case');if(ci>=CASE.length){rec('case',cs+' / '+CASE.length*2);const m=CASE.length*2;b.innerHTML=`<h3 style="font-size:22px">Strategiya bali: ${cs} / ${m}</h3><p>${cs>=8?'Dilnoza muddatida topshirdi va kechiktirish odatini yengishni boshladi.':cs>=5?'Dilnoza ulgurdi, lekin stress bilan. Qaysi qarorlar zaif bo‘ldi?':'Dilnoza yana kechikdi. Har bir izohni qayta o‘qing.'}</p><p><b>Muhokama uchun:</b> Dilnozaning holatiga yana qaysi omillar (oila, ish, sog‘liq) ta’sir qilishi mumkin? Kurator sifatida qanday qo‘llab-quvvatlagan bo‘lardingiz?</p><div class="row"><button class="btn" id="cAgain">Qaytadan</button></div>`;$('#cAgain').onclick=()=>{ci=0;cs=0;kase()};return}
+const [t,o]=CASE[ci];b.innerHTML=`<div class="meter" aria-hidden="true"><i style="width:${ci/CASE.length*100}%"></i></div><p class="note">${ci+1}-bosqich / ${CASE.length}</p><h3 style="font-size:19px">${t}</h3>${o.map((x,i)=>`<button class="opt" data-i="${i}">${x[0]}</button>`).join('')}<div id="cfb"></div>`}
+$('#case').addEventListener('click',e=>{const o=e.target.closest('.opt');if(o&&!o.disabled){const x=CASE[ci][1][+o.dataset.i];cs+=x[1];document.querySelectorAll('#case .opt').forEach((y,j)=>{y.disabled=true;const v=CASE[ci][1][j][1];if(v===2)y.classList.add('right');else if(y===o)y.classList.add('wrong')});$('#cfb').innerHTML=`<div class="fb"><b>${x[1]===2?'Kuchli tanlov.':x[1]===1?'Qisman to‘g‘ri.':'Zaif tanlov.'}</b> ${x[2]}</div><div class="row"><button class="btn" id="cNext">Davom etish</button></div>`;$('#cNext').focus()}
+if(e.target.id==='cNext'){ci++;kase()}});
+kase();
+
+// 5 program builder
+const TR=['Maqsadga intiluvchanlik','Qat’iyatlilik','Chidamlilik','O‘zini tuta bilish','Mustaqillik','Tashabbuskorlik'];
+const DAYS=['Du','Se','Ch','Pa','Ju','Sh','Ya'];
+const st=store.get('prog',{d:[3,3,3,3,3,3],f:{},k:[0,0,0,0,0,0,0]});
+$('#diag').innerHTML=TR.map((t,i)=>`<label>${t}</label><div class="scale" data-t="${i}">${[1,2,3,4,5].map(v=>`<button data-v="${v}" aria-label="${t}: ${v}">${v}</button>`).join('')}</div>`).join('');
+$('#days').innerHTML=DAYS.map((d,i)=>`<label>${d}<input type="checkbox" data-d="${i}"></label>`).join('');
+function prof(){document.querySelectorAll('#diag .scale').forEach(s=>{const t=+s.dataset.t;s.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===st.d[t]))});
+$('#prof').innerHTML='<p class="note" style="margin-top:0">Profil (eng past sifat — dastur markazi)</p>'+TR.map((t,i)=>`<div><span>${t}</span><span class="meter"><i style="width:${st.d[i]*20}%"></i></span><b>${st.d[i]}</b></div>`).join('');store.set('prog',st)}
+$('#diag').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b){st.d[+b.closest('.scale').dataset.t]=+b.dataset.v;prof()}});
+['g1','g2','p1','p2','r1','r2'].forEach(id=>{const el=$('#'+id);el.value=st.f[id]||'';el.addEventListener('input',()=>{st.f[id]=el.value;store.set('prog',st)})});
+document.querySelectorAll('#days input').forEach(c=>{c.checked=!!st.k[+c.dataset.d];c.addEventListener('change',()=>{st.k[+c.dataset.d]=c.checked?1:0;store.set('prog',st)})});
+prof();
+function text(){const min=Math.min(...st.d),weak=TR.filter((t,i)=>st.d[i]===min),f=k=>(st.f[k]||'').trim()||'— (to‘ldirilmagan)',done=st.k.reduce((a,b)=>a+b,0);
+return `IRODAVIY RIVOJLANISH DASTURI\n\n1. Diagnostik tahlil (1–5):\n${TR.map((t,i)=>'  • '+t+': '+st.d[i]).join('\n')}\n  Rivojlantirish markazi: ${weak.join(', ')}\n\n2. Maqsad: ${f('g1')}\n   Muddat va mezon: ${f('g2')}\n\n3. Reja:\n${f('p1')}\n   Agar–unda qoidalari:\n${f('p2')}\n\n4. Nazorat: 7 kundan ${done} kun bajarildi (${DAYS.filter((d,i)=>st.k[i]).join(', ')||'—'})\n\n5. Refleksiya:\n   Yaxshi chiqdi: ${f('r1')}\n   O‘zgartiraman: ${f('r2')}\n`}
+$('#build').onclick=()=>{$('#out').textContent=text();rec('prog',1)};
+$('#copy').onclick=async()=>{const t=text();$('#out').textContent=t;try{await navigator.clipboard.writeText(t);$('#copyMsg').textContent='Nusxalandi.'}catch(e){const r=document.createRange();r.selectNodeContents($('#out'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#copyMsg').textContent='Matn belgilandi — nusxalang (Ctrl+C yoki uzoq bosish).'}};
+
+// report & send
+function report(){const nm=$('#sName').value.trim(),gr=$('#sGroup').value.trim();
+const rows=[['Viktorina',R.quiz],['Omillarni saralash',R.sort],['Stroop treningi',R.stroop],['Keys «Kechiktirish tuzog‘i»',R.case],['Irodaviy rivojlanish dasturi',R.prog?'tuzildi':null]];
+$('#sum').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]?esc(r[1]):'<span class="note">bajarilmagan</span>'}</td></tr>`).join('');
+const t=`ADU · 11-seminar «Irodani shakllantirish shart-sharoitlari»\nTalaba: ${nm||'— (ism kiritilmagan)'}\nGuruh: ${gr||'—'}\nSana: ${new Date().toLocaleString('uz-UZ')}\n\n`+rows.map(r=>`${r[0]}: ${r[1]||'bajarilmagan'}`).join('\n')+(R.prog?'\n\n'+text():'');
+$('#rep').textContent=t;$('#tgLink').href='https://t.me/share/url?url='+encodeURIComponent('Iroda trenajyori natijasi')+'&text='+encodeURIComponent('\n'+t);
+$('#sendMsg').textContent=nm?'':'Avval sahifa boshida ismingizni yozing.';return t}
+$('#tgLink').addEventListener('click',e=>{if(!$('#sName').value.trim()){e.preventDefault();$('#sendMsg').textContent='Avval sahifa boshida ismingizni yozing.';$('#sName').focus();return}report()});
+$('#copyAll').onclick=async()=>{const t=report();try{await navigator.clipboard.writeText(t);$('#sendMsg').textContent='Nusxalandi.'}catch(e){const r=document.createRange();r.selectNodeContents($('#rep'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#sendMsg').textContent='Matn belgilandi — nusxalang.'}};
+}
+</script>
+</body>
+</html>
